@@ -73,11 +73,11 @@ if 'zustand' not in st.session_state:
     st.session_state.punktestand = 0
     st.session_state.nutzer_auswahl = [] # Speichert die Auswahl für die Anzeige
 
-st.title("🧠 Prüfungsvorbereitung FDL")
+st.title("🧠 Geheime Prüfungsvorbereitung")
 
 # --- ZUSTAND: Startbildschirm ---
 if st.session_state.zustand == 'start':
-    st.write("Willkommen! Teste dein Wissen. Wähle bei jeder Frage alle richtigen Antworten aus.")
+    st.write("Willkommen! Ich hoffe das die Themen wirklich in der Prüfung vorkommen.")
     
     # NEU: Auswahlmenü für die Anzahl der Fragen
     gewuenschte_anzahl = st.selectbox(
