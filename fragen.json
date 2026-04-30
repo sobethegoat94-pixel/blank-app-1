@@ -174,5 +174,17 @@
       "E) Die in der Betra genannte Person muss zugestimmt haben"
     ],
     "antwort": "C, E"
+  },
+  {
+    "frage": "Im Bahnhof Kleinstadt muss über Signal Ra 10 hinaus rangiert werden. Der Befehl 14.1 für die Rangierfahrt lautet: Sie dürfen im Bahnhof Kleinstadt auf Einfahrgleis aus Richtung Erle über Signal Ra 10 hinaus bis 10:30 Uhr rangieren. Es ist jetzt 10:00 Uhr. Die Rangierfahrt muss mehrmals über das Signal Ra 10 hinaus rangieren. Welche Aussage(n) ist (sind) richtig?",
+    "bild": "dein_bildname.jpg",
+    "optionen": [
+      "A) Die Rangierfahrt darf bis 10:30 Uhr so oft über Signal Ra 10 rangieren wie es notwendig ist.",
+      "B) Wenn die Rangierfahrt bis 10:30 Uhr mehrmals über Signal Ra 10 rangieren muss benötigt sie jeweils einen neuen Befehl 14.1",
+      "C) Die Rangierfahrt muss bei der Übermittlung des Befehls halten.",
+      "D) Die Zustimmung darf nur erteilt werden, wenn der Zugfolgeabschnitt, in den rangiert werden soll, geräumt und das die Fahrt in diesen Abschnitt sichernde Blocksignal 15 gesperrt ist.",
+      "E) Die Zustimmung darf nur erteilt werden, wenn der Zugfolgeabschnitt, in den rangiert werden soll, geräumt und das die Fahrt in diesen Abschnitt sichernde Blocksignal 13 gesperrt ist."
+    ],
+    "antwort": "A, C, D"
   }
 ]
