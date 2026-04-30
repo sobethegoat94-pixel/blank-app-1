@@ -104,17 +104,35 @@ elif st.session_state.zustand == 'frage':
     
     st.subheader(f"Frage {st.session_state.aktueller_index + 1} von {anzahl_fragen}")
     st.write(f"**{q['frage']}**")
+    
+    # --- BILD ANZEIGEN ---
+    if "bild" in q and q["bild"] != "":
+        try:
+            st.image(q["bild"], use_container_width=True)
+        except Exception as e:
+            st.warning(f"Bild '{q['bild']}' konnte nicht geladen werden.")
+    # --------------------------
+            
     st.caption("Achtung: Es können mehrere Antworten richtig sein!")
+    
+    # --- NEU: ANTWORTEN MISCHEN ---
+    # Prüfen, ob wir die Antworten für diese Frage schon gemischt haben
+    if 'misch_index' not in st.session_state or st.session_state.misch_index != st.session_state.aktueller_index:
+        gemischte_optionen = q['optionen'].copy()
+        random.shuffle(gemischte_optionen)
+        st.session_state.aktuelle_optionen = gemischte_optionen
+        st.session_state.misch_index = st.session_state.aktueller_index
+    # ------------------------------
     
     auswahl_user = []
     
-    for i, option in enumerate(q['optionen']):
+    # Wir nutzen jetzt die gemischten Optionen aus dem Zwischenspeicher
+    for i, option in enumerate(st.session_state.aktuelle_optionen):
         if st.checkbox(option, key=f"frage_{st.session_state.aktueller_index}_opt_{i}"):
             auswahl_user.append(option[0].upper())
     
     if st.button("Antwort bestätigen"):
         if auswahl_user:
-            # Auswahl im Session State speichern, um sie später anzuzeigen
             st.session_state.nutzer_auswahl = auswahl_user
             
             richtige_antworten_string = q['antwort']
